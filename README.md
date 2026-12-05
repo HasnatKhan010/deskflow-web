@@ -5,8 +5,8 @@ Multi-tenant support-ticket SaaS: **Next.js 15** (App Router, React 19, TypeScri
 ## Quick start (Node.js 24+)
 
 ```bash
-git clone https://github.com/HasnatKhan010/deskflow.git
-cd deskflow
+git clone https://github.com/HasnatKhan010/deskflow-web.git
+cd deskflow-web
 npm run setup
 npm run dev
 ```
