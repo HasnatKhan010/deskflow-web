@@ -2,7 +2,10 @@
 
 Multi-tenant support-ticket SaaS: **Next.js 15** (App Router, React 19, TypeScript, Tailwind CSS 4, TanStack Query 5, zod) and an **Express 5 + SQLite** API with live updates over Server-Sent Events.
 
-## Quick start (Node.js 24+)
+**Live application:** https://deskflow-web-rho.vercel.app  
+**Deployed API:** https://deskflow-api-nu.vercel.app/api/v1/plans
+
+ (Node.js 24+)
 
 ```bash
 git clone https://github.com/HasnatKhan010/deskflow-web.git
@@ -73,12 +76,12 @@ npm run e2e                                   # from the repository root: build 
 
 ## Deployment
 
-1. **Backend (Render):** New → Blueprint → select this repository (`render.yaml`).
+1. **Backend (Vercel, current):** root directory `backend` (`vercel.json`, `api/index.js`), environment variables `JWT_SECRET` and `DATABASE_FILE=/tmp/deskflow.db`. Alternative for a long-running server: Render Blueprint (`render.yaml`).
 2. **Frontend (Vercel):** root directory `frontend`, environment variable `API_URL=<backend URL>`.
 
 Environment variables are documented in [backend/.env.example](backend/.env.example) and [frontend/.env.example](frontend/.env.example). No secrets are committed.
 
-The free Render disk is temporary: the database is re-seeded after a restart.
+**Limitation:** serverless storage is temporary, so the hosted demo database can be re-seeded at any time and live events are only shared within one running instance. Docker Compose or Render give a persistent single instance.
 
 ## API
 
