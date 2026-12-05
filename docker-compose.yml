@@ -1,0 +1,25 @@
+# One command starts the whole stack:  docker compose up --build
+services:
+  backend:
+    build: ./backend
+    environment:
+      PORT: 4000
+      JWT_SECRET: ${JWT_SECRET:-}
+      DATABASE_FILE: /app/data/deskflow.db
+      SEED_DEMO: "true"
+    ports: ["4000:4000"]
+    volumes: [dbdata:/app/data]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/health"]
+      interval: 5s
+      retries: 10
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: http://backend:4000
+      COOKIE_SECURE: "false"
+    ports: ["3000:3000"]
+    depends_on:
+      backend: { condition: service_healthy }
+volumes:
+  dbdata:

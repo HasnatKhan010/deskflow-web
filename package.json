@@ -1,0 +1,10 @@
+{
+  "name": "deskflow",
+  "private": true,
+  "scripts": {
+    "setup": "npm ci --prefix backend && npm ci --prefix frontend",
+    "dev": "node scripts/dev.mjs",
+    "test": "npm test --prefix frontend && npm run test:api --prefix backend",
+    "e2e": "npm run build --prefix frontend && npm run e2e --prefix frontend"
+  }
+}
